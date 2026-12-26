@@ -1,0 +1,41 @@
+{
+  "name": "@auracube/domain-security-benchmark",
+  "version": "1.0.0",
+  "description": "CC BY 4.0 UAE & GCC Corporate Domain Security Posture Benchmark dataset plus zero-dependency passive SPF, DMARC, CAA, MX, and TLS 1.3 posture CLI.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "uae-domain-check": "./bin/check-domain.mjs"
+  },
+  "main": "./src/grader.mjs",
+  "exports": {
+    ".": "./src/grader.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/grader.test.mjs"
+  },
+  "keywords": [
+    "uae",
+    "gcc",
+    "dubai",
+    "dmarc",
+    "spf",
+    "caa",
+    "tls13",
+    "dns-security",
+    "cybersecurity",
+    "benchmark"
+  ],
+  "author": "AuraCube Information Technology Services L.L.C. <hello@auracube.tech> (https://auracube.tech)",
+  "homepage": "https://auracube.tech/research/uae-domain-security-benchmark",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AuraCube/uae-domain-security-benchmark.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AuraCube/uae-domain-security-benchmark/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "study_title": "UAE & GCC Corporate Domain Security Posture Benchmark",
+  "publisher": "AuraCube Information Technology Services L.L.C.",
+  "canonical_url": "https://auracube.tech/research/uae-domain-security-benchmark",
+  "csv_url": "https://auracube.tech/research/uae-domain-security-benchmark/benchmark-summary.csv",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "started_at": "2026-12-18T14:07:39.577Z",
+  "measured_at": "2026-12-18T14:08:14.533Z",
+  "sample_size": 36,
+  "curated_sample_size": 36,
+  "anonymization_policy": "Strictly aggregated passive public DNS and TLS observations. Individual domain names, hostnames, IP addresses, and organization-level grades are never stored or published.",
+  "methodology": {
+    "collection_mode": "Strictly passive public DNS lookups and standard HTTPS TLS handshake",
+    "dns_queries": [
+      "TXT (SPF v=spf1)",
+      "TXT (_dmarc.<domain>)",
+      "CAA",
+      "MX"
+    ],
+    "tls_check": "Standard passive TCP/443 TLS ClientHello verifying negotiated TLSv1.3 and trusted certificate chain (zero HTTP crawling or vulnerability probing)",
+    "rate_limit_max_req_per_sec": 1.67,
+    "scoring_rubric": {
+      "dmarc_max_points": 35,
+      "spf_max_points": 25,
+      "tls_max_points": 25,
+      "caa_max_points": 15,
+      "total_points": 100
+    },
+    "grade_thresholds": {
+      "A+": "95-100",
+      "A": "85-94",
+      "B": "70-84",
+      "C": "55-69",
+      "D": "40-54",
+      "F": "0-39"
+    }
+  },
+  "metrics": {
+    "spf_present": {
+      "count": 36,
+      "pct": 100
+    },
+    "spf_valid": {
+      "count": 35,
+      "pct": 97.2
+    },
+    "spf_strict_hardfail": {
+      "count": 28,
+      "pct": 77.8
+    },
+    "spf_softfail": {
+      "count": 7,
+      "pct": 19.4
+    },
+    "spf_permissive_plus_or_neutral": {
+      "count": 0,
+      "pct": 0
+    },
+    "spf_missing_or_duplicate": {
+      "count": 1,
+      "pct": 2.8
+    },
+    "spf_misconfigured_or_permissive": {
+      "count": 8,
+      "pct": 22.2
+    },
+    "dmarc_present": {
+      "count": 35,
+      "pct": 97.2
+    },
+    "dmarc_reject": {
+      "count": 24,
+      "pct": 66.7
+    },
+    "dmarc_quarantine": {
+      "count": 9,
+      "pct": 25
+    },
+    "dmarc_none": {
+      "count": 2,
+      "pct": 5.6
+    },
+    "dmarc_enforced": {
+      "count": 33,
+      "pct": 91.7
+    },
+    "dmarc_missing": {
+      "count": 1,
+      "pct": 2.8
+    },
+    "dmarc_rua_configured": {
+      "count": 34,
+      "pct": 94.4
+    },
+    "mx_present": {
+      "count": 35,
+      "pct": 97.2
+    },
+    "caa_present": {
+      "count": 6,
+      "pct": 16.7
+    },
+    "tls_reachable": {
+      "count": 36,
+      "pct": 100
+    },
+    "tls13_supported": {
+      "count": 28,
+      "pct": 77.8
+    },
+    "tls_valid_cert": {
+      "count": 35,
+      "pct": 97.2
+    },
+    "posture_a_or_a_plus": {
+      "count": 16,
+      "pct": 44.4
+    },
+    "average_score": 78.2,
+    "median_score": 79
+  },
+  "grade_distribution": {
+    "A+": {
+      "count": 4,
+      "pct": 11.1
+    },
+    "A": {
+      "count": 12,
+      "pct": 33.3
+    },
+    "B": {
+      "count": 14,
+      "pct": 38.9
+    },
+    "C": {
+      "count": 4,
+      "pct": 11.1
+    },
+    "D": {
+      "count": 2,
+      "pct": 5.6
+    },
+    "F": {
+      "count": 0,
+      "pct": 0
+    }
+  },
+  "sector_aggregates": [
+    {
+      "sector": "Banking & Financial Services",
+      "sample_size": 7,
+      "spf_valid_pct": 100,
+      "spf_misconfigured_or_permissive_pct": 14.3,
+      "dmarc_present_pct": 100,
+      "dmarc_reject_pct": 100,
+      "caa_present_pct": 0,
+      "tls13_supported_pct": 42.9,
+      "posture_a_or_a_plus_pct": 42.9,
+      "average_score": 76.9
+    },
+    {
+      "sector": "Telecoms & Technology",
+      "sample_size": 5,
+      "spf_valid_pct": 100,
+      "spf_misconfigured_or_permissive_pct": 20,
+      "dmarc_present_pct": 100,
+      "dmarc_reject_pct": 60,
+      "caa_present_pct": 20,
+      "tls13_supported_pct": 80,
+      "posture_a_or_a_plus_pct": 60,
+      "average_score": 77.6
+    },
+    {
+      "sector": "Aviation & Logistics",
+      "sample_size": 6,
+      "spf_valid_pct": 100,
+      "spf_misconfigured_or_permissive_pct": 0,
+      "dmarc_present_pct": 100,
+      "dmarc_reject_pct": 33.3,
+      "caa_present_pct": 0,
+      "tls13_supported_pct": 100,
+      "posture_a_or_a_plus_pct": 33.3,
+      "average_score": 75.8
+    },
+    {
+      "sector": "Energy & Utilities",
+      "sample_size": 6,
+      "spf_valid_pct": 100,
+      "spf_misconfigured_or_permissive_pct": 50,
+      "dmarc_present_pct": 100,
+      "dmarc_reject_pct": 50,
+      "caa_present_pct": 16.7,
+      "tls13_supported_pct": 66.7,
+      "posture_a_or_a_plus_pct": 16.7,
+      "average_score": 75.7
+    },
+    {
+      "sector": "Real Estate, Retail & Hospitality",
+      "sample_size": 6,
+      "spf_valid_pct": 100,
+      "spf_misconfigured_or_permissive_pct": 16.7,
+      "dmarc_present_pct": 100,
+      "dmarc_reject_pct": 83.3,
+      "caa_present_pct": 33.3,
+      "tls13_supported_pct": 100,
+      "posture_a_or_a_plus_pct": 83.3,
+      "average_score": 87.2
+    },
+    {
+      "sector": "Industrial, Healthcare & Conglomerates",
+      "sample_size": 6,
+      "spf_valid_pct": 83.3,
+      "spf_misconfigured_or_permissive_pct": 33.3,
+      "dmarc_present_pct": 83.3,
+      "dmarc_reject_pct": 66.7,
+      "caa_present_pct": 33.3,
+      "tls13_supported_pct": 83.3,
+      "posture_a_or_a_plus_pct": 33.3,
+      "average_score": 76.3
+    }
+  ],
+  "key_findings": [
+    "66.7% of sampled UAE/GCC corporate domains enforce DMARC p=reject, while 97.2% publish any DMARC record (25% p=quarantine, 5.6% p=none, 2.8% missing).",
+    "97.2% publish a syntactically valid single SPF record, yet 22.2% still exhibit permissive (~all/+all/?all) or misconfigured SPF settings (77.8% enforce strict -all).",
+    "16.7% publish DNS CAA records restricting which certificate authorities may issue TLS certificates for their domain.",
+    "77.8% negotiate TLS 1.3 on passive HTTPS handshakes (97.2% with a trusted public certificate chain).",
+    "44.4% achieve an A or A+ overall domain security posture (mean score 78.2/100, median 79/100 across N=36 sampled domains)."
+  ]
+}
